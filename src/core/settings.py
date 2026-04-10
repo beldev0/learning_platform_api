@@ -136,7 +136,6 @@ REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
     'rest_framework_simplejwt.authentication.JWTAuthentication',
 ],
-    
 }
 
 AUTH_USER_MODEL = "account.User"
@@ -147,8 +146,8 @@ EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'charbeljunior15@gmail.com'  # Replace with YOUR Gmail
-EMAIL_HOST_PASSWORD = 'jpxufrfsjkfy nweu'  # Replace with the 16-char password (no spaces!)
+EMAIL_HOST_USER = env("EMAIL_HOST_USER")  # Replace with YOUR Gmail
+EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD")  # Replace with the 16-char password (no spaces!)
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
 # Optional: For debugging
