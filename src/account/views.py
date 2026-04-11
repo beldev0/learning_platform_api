@@ -3,11 +3,12 @@ from rest_framework import status
 from django.contrib.auth import get_user_model
 from .serializers import UserSerializer, me_serializer
 from rest_framework.decorators import api_view, permission_classes
-from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.permissions import AllowAny, IsAuthenticated, IsAdminUser
 from .tokens import ActivationToken
 from rest_framework_simplejwt.exceptions import TokenError
 from .models import ActivationTokenTracking
 from rest_framework_simplejwt.tokens import RefreshToken
+from django.shortcuts import get_object_or_404
 
 User = get_user_model()
 # Create your views here.
@@ -61,3 +62,19 @@ def verifyAccount(request, token):
 def me(request):
     serializer = me_serializer(request.user)
     return Response(serializer.data)
+
+@api_view(['PATCH'])
+@permission_classes([IsAuthenticated, IsAdminUser])
+def suspend_user(request, uid) :
+    user = get_object_or_404(User, uid=uid)
+    user.is_suspend = True
+    user.save()
+    return Response({"message": f"{uid} a été suspendu"})
+
+@api_view(['PATCH'])
+@permission_classes([IsAuthenticated, IsAdminUser])
+def unsuspend_user(request, uid) :
+    user = get_object_or_404(User, uid=uid)
+    user.is_suspend = False
+    user.save()
+    return Response({"message": f"{uid} n'est plus suspendu"})
