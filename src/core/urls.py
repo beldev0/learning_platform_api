@@ -27,9 +27,10 @@ urlpatterns = [
     path('api/auth/login/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('api/', include('account.urls')),
+    path('api/', include('courses.urls')),
     path('api/me/', me),
     path('api/users/<str:uid>/suspendOn/', suspend_user),
-    path('api/users/<str:uid>/suspendOff/', unsuspend_user)
+    path('api/users/<str:uid>/suspendOff/', unsuspend_user),
 ]
 
 
