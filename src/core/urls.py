@@ -20,7 +20,7 @@ from rest_framework_simplejwt.views import (
     TokenObtainPairView,
     TokenRefreshView,
 )
-from account.views import me, suspend_user, unsuspend_user
+from account.views import me, suspend_user, unsuspend_user, add_teacher
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -29,6 +29,7 @@ urlpatterns = [
     path('api/', include('account.urls')),
     path('api/', include('courses.urls')),
     path('api/me/', me),
+    path('api/users/addteacher/', add_teacher),
     path('api/users/<str:uid>/suspendOn/', suspend_user),
     path('api/users/<str:uid>/suspendOff/', unsuspend_user),
 ]

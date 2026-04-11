@@ -78,3 +78,14 @@ def unsuspend_user(request, uid) :
     user.is_suspend = False
     user.save()
     return Response({"message": f"{uid} n'est plus suspendu"})
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated, IsAdminUser])
+def add_teacher(request) :
+    serializer = UserSerializer(data=request.data)
+    if serializer.is_valid():
+        user = serializer.save()
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+    
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    
