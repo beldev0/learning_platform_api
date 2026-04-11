@@ -1,9 +1,9 @@
 from rest_framework.response import Response
 from rest_framework import status
 from django.contrib.auth import get_user_model
-from .serializers import UserSerializer
+from .serializers import UserSerializer, me_serializer
 from rest_framework.decorators import api_view, permission_classes
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from .tokens import ActivationToken
 from rest_framework_simplejwt.exceptions import TokenError
 from .models import ActivationTokenTracking
@@ -53,3 +53,11 @@ def verifyAccount(request, token):
 
     except TokenError as e:
         return Response({"error": "This token is invalid"}, status=status.HTTP_400_BAD_REQUEST)
+    
+
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def me(request):
+    serializer = me_serializer(request.user)
+    return Response(serializer.data)

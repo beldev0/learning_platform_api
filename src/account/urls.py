@@ -3,5 +3,5 @@ from .views import *
 
 urlpatterns =  [
     path('auth/register/', createUser),
-    path('auth/verify/<str:token>/', verifyAccount)
+    path('auth/verify/<str:token>/', verifyAccount),
 ]

@@ -72,3 +72,14 @@ class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
         }
 
         return data
+    
+
+class me_serializer(serializers.ModelSerializer):
+    groups = serializers.SlugRelatedField(
+    many=True,
+    read_only=True,
+    slug_field="name")
+
+    class Meta :
+        model = User
+        fields = ['uid', 'lastname', 'firstname', 'email', 'groups']
