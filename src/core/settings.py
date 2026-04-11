@@ -47,7 +47,9 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework_simplejwt',
-    'account'
+    'account',
+    'courses',
+    'rest_framework'
 ]
 
 MIDDLEWARE = [
