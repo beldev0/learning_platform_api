@@ -10,6 +10,6 @@ class courses_viewset(ModelViewSet):
     permission_classes = [IsAuthenticated ,IsOwner]
 
     def get_serializer_class(self):
-        if self.request.method in ['list', 'retrieve'] :
+        if self.action in ['list', 'retrieve'] :
             return course_serializer_read
         return course_serializer_write
