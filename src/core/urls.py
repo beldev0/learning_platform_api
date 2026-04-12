@@ -21,6 +21,12 @@ from rest_framework_simplejwt.views import (
     TokenRefreshView,
 )
 from account.views import me, suspend_user, unsuspend_user, add_teacher
+from drf_spectacular.views import (
+    SpectacularAPIView,
+    SpectacularSwaggerView,
+    SpectacularRedocView,
+)
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -32,6 +38,13 @@ urlpatterns = [
     path('api/users/addteacher/', add_teacher),
     path('api/users/<str:uid>/suspendOn/', suspend_user),
     path('api/users/<str:uid>/suspendOff/', unsuspend_user),
+    path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
+    
+    # Swagger UI
+    path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
+    
+    # Redoc (alternative plus propre)
+    path("api/redoc/", SpectacularRedocView.as_view(url_name="schema"), name="redoc"),
 ]
 
 
