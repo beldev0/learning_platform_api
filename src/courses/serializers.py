@@ -6,9 +6,9 @@ class course_serializer_read(serializers.ModelSerializer):
     teacher = me_serializer()
     class Meta :
         model = Course
-        fields = ['id', 'title', 'teacher', 'created_at']
+        fields = ['id', 'title', 'teacher', 'created_at', 'cover']
 
 class course_serializer_write(serializers.ModelSerializer):
     class Meta :
         model = Course
-        fields = ['title', 'teacher']
+        fields = ['title', 'teacher', 'cover']
