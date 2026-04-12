@@ -51,7 +51,8 @@ INSTALLED_APPS = [
     'account',
     'courses',
     'rest_framework',
-    'storages'
+    'storages',
+    'drf_spectacular'
 ]
 
 MIDDLEWARE = [
@@ -139,7 +140,14 @@ SIMPLE_JWT = {
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
     'rest_framework_simplejwt.authentication.JWTAuthentication',
-],
+    ],  
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Learning Platform API",
+    "DESCRIPTION": "Documentation de l'API",
+    "VERSION": "1.0.0",
 }
 
 AUTH_USER_MODEL = "account.User"
